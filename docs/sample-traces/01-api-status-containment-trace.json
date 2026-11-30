@@ -1,0 +1,257 @@
+{
+  "data": {
+    "activity_state": "Normal activity",
+    "backup": {
+      "backup_created_at": "2026-11-30 16:07:44",
+      "has_backup": true,
+      "last_recovery": null,
+      "total_backed_up": 105
+    },
+    "canaries": {
+      "compromised_canaries": 1,
+      "explanation": "Canary modifications are treated as high-signal security events because these decoy files have no expected legitimate workflow. Detection is evaluated alongside other file activity.",
+      "files": [
+        {
+          "created_at": "2026-11-30 16:07:15",
+          "description": "Decoy administrator credentials note placed near top of sort order",
+          "file_path": "./data/protected/00_CANARY_admin_credentials_decoy.txt",
+          "id": 51,
+          "rel_path": "00_CANARY_admin_credentials_decoy.txt",
+          "sha256_hash": "324a38b4146cc186b942e8c587cd877788980a607feb554d1e7db97d3bb4faae",
+          "status": "TAMPERED"
+        },
+        {
+          "created_at": "2026-11-30 16:07:15",
+          "description": "Decoy payroll spreadsheet inside docs/ subdirectory",
+          "file_path": "./data/protected/docs/01_CANARY_payroll_records_2026.csv",
+          "id": 52,
+          "rel_path": "docs/01_CANARY_payroll_records_2026.csv",
+          "sha256_hash": "91600e4d35df1c0e5ee3fb59aa400fad4cce5bfbc4753661b0aa850457781b58",
+          "status": "INTACT"
+        },
+        {
+          "created_at": "2026-11-30 16:07:15",
+          "description": "Decoy API configuration file inside configs/ subdirectory",
+          "file_path": "./data/protected/configs/aa_CANARY_api_tokens_backup.json",
+          "id": 53,
+          "rel_path": "configs/aa_CANARY_api_tokens_backup.json",
+          "sha256_hash": "b49345e1c49d4b14f6212e1f69d633f7fdcd4f4435e41494368077bb68982831",
+          "status": "INTACT"
+        },
+        {
+          "created_at": "2026-11-30 16:07:15",
+          "description": "Decoy research summary inside reports/ subdirectory",
+          "file_path": "./data/protected/reports/CANARY_confidential_research_notes.md",
+          "id": 54,
+          "rel_path": "reports/CANARY_confidential_research_notes.md",
+          "sha256_hash": "23ad718d69ce6bc5ca52953a4610de906d6838ede4be815e6535a1edeeab4d35",
+          "status": "INTACT"
+        },
+        {
+          "created_at": "2026-11-30 16:07:15",
+          "description": "Decoy SQL backup placed near bottom of sort order",
+          "file_path": "./data/protected/zz_CANARY_database_dump_decoy.sql",
+          "id": 55,
+          "rel_path": "zz_CANARY_database_dump_decoy.sql",
+          "sha256_hash": "2fdf1078770c22aa27a234323d04b3f4469abfea25930f17508d9a15c1cf29e3",
+          "status": "INTACT"
+        }
+      ],
+      "intact_canaries": 4,
+      "total_canaries": 5
+    },
+    "incidents": [
+      {
+        "attribution_type": "Confirmed (Tracked Simulator)",
+        "containment_status": "Paused via SIGSTOP",
+        "detection_reason": "A canary decoy file was modified ('00_CANARY_admin_credentials_decoy.txt'). | High file modification frequency: 124.0 events/sec across 7 files. | The modified file has unusually high entropy (7.95/8.00 bits/byte).",
+        "entropy": 7.9513,
+        "event_type": "modified",
+        "file_path": "00_CANARY_admin_credentials_decoy.txt",
+        "id": 21,
+        "process_name": "python",
+        "process_pid": 118338,
+        "recovery_status": "Pending Recovery",
+        "severity": "CRITICAL",
+        "timestamp": "2026-11-30 16:07:55"
+      },
+      {
+        "attribution_type": "Confirmed (Tracked Simulator)",
+        "containment_status": "Paused via SIGSTOP",
+        "detection_reason": "High file modification frequency: 120.0 events/sec across 6 files. | The modified file has unusually high entropy (7.95/8.00 bits/byte).",
+        "entropy": 7.9489,
+        "event_type": "modified",
+        "file_path": "configs/sample_004.md",
+        "id": 20,
+        "process_name": "python",
+        "process_pid": 118338,
+        "recovery_status": "Pending Recovery",
+        "severity": "HIGH",
+        "timestamp": "2026-11-30 16:07:55"
+      }
+    ],
+    "incidents_total": 2,
+    "metrics": {
+      "containment_latency_ms": 4273.38,
+      "detection_latency_ms": null,
+      "files_modified_before_containment": null,
+      "queue_depth": 9
+    },
+    "monitoring_active": true,
+    "observer_backend": "polling (9p mount fallback)",
+    "process": {
+      "attribution": "Confirmed (Tracked Subprocess)",
+      "cmdline": "./.venv/bin/python ./simulator/mock_attack.py --target-dir ./data/protected --max-files 60 --delay 0.04",
+      "containment_latency_ms": 4273.38,
+      "cpu_percent": 0,
+      "has_tracked_process": true,
+      "is_alive": true,
+      "memory_rss_mb": 13.22,
+      "memory_vms_mb": 18.34,
+      "nice_priority": 0,
+      "os_status": "stopped",
+      "pid": 118338,
+      "proc_details": {
+        "cmdline_raw": "./.venv/bin/python ./simulator/mock_attack.py --target-dir ./data/protected --max-files 60 --delay 0.04",
+        "kernel_state": "T (stopped)",
+        "ppid": "117720",
+        "proc_available": true,
+        "threads": "1",
+        "vm_rss_kb": "13540 kB",
+        "vm_size_kb": "18784 kB",
+        "write_bytes": 0
+      },
+      "process_name": "python",
+      "script": "simulator/mock_attack.py",
+      "status_label": "Paused (SIGSTOP)"
+    },
+    "protected_folder": {
+      "canary_files_present": 5,
+      "exists": true,
+      "path": "./data/protected",
+      "sample_files": 100,
+      "total_monitored_files": 105
+    },
+    "recent_entropy": [
+      {
+        "category": "High (Compressed or Random/Encrypted-like)",
+        "entropy": 7.9514,
+        "file_path": "configs/sample_059.ini",
+        "is_high": true,
+        "timestamp": "16:07:55.243"
+      },
+      {
+        "category": "High (Compressed or Random/Encrypted-like)",
+        "entropy": 7.951,
+        "file_path": "configs/sample_039.ini",
+        "is_high": true,
+        "timestamp": "16:07:55.234"
+      },
+      {
+        "category": "High (Compressed or Random/Encrypted-like)",
+        "entropy": 7.9651,
+        "file_path": "configs/sample_009.ini",
+        "is_high": true,
+        "timestamp": "16:07:55.225"
+      },
+      {
+        "category": "High (Compressed or Random/Encrypted-like)",
+        "entropy": 7.9576,
+        "file_path": "configs/sample_049.ini",
+        "is_high": true,
+        "timestamp": "16:07:55.213"
+      },
+      {
+        "category": "Normal / Structured Text",
+        "entropy": 4.6667,
+        "file_path": "sample_001.txt",
+        "is_high": false,
+        "timestamp": "16:07:30.264"
+      }
+    ],
+    "recent_events": [
+      {
+        "entropy": 7.9514,
+        "entropy_category": "High (Compressed or Random/Encrypted-like)",
+        "event_type": "modified",
+        "file_path": "configs/sample_059.ini",
+        "is_canary": false,
+        "reason": "High entropy observed (7.95 bits/byte) on a single file without burst or canary activity — ignored to avoid false positives on compressed data.",
+        "severity": "INFO",
+        "timestamp": "16:07:55.243"
+      },
+      {
+        "entropy": 7.951,
+        "entropy_category": "High (Compressed or Random/Encrypted-like)",
+        "event_type": "modified",
+        "file_path": "configs/sample_039.ini",
+        "is_canary": false,
+        "reason": "High entropy observed (7.95 bits/byte) on a single file without burst or canary activity — ignored to avoid false positives on compressed data.",
+        "severity": "INFO",
+        "timestamp": "16:07:55.234"
+      },
+      {
+        "entropy": 7.9651,
+        "entropy_category": "High (Compressed or Random/Encrypted-like)",
+        "event_type": "modified",
+        "file_path": "configs/sample_009.ini",
+        "is_canary": false,
+        "reason": "High entropy observed (7.97 bits/byte) on a single file without burst or canary activity — ignored to avoid false positives on compressed data.",
+        "severity": "INFO",
+        "timestamp": "16:07:55.225"
+      },
+      {
+        "entropy": 7.9576,
+        "entropy_category": "High (Compressed or Random/Encrypted-like)",
+        "event_type": "modified",
+        "file_path": "configs/sample_049.ini",
+        "is_canary": false,
+        "reason": "High entropy observed (7.96 bits/byte) on a single file without burst or canary activity — ignored to avoid false positives on compressed data.",
+        "severity": "INFO",
+        "timestamp": "16:07:55.213"
+      },
+      {
+        "entropy": 4.6667,
+        "entropy_category": "Normal / Structured Text",
+        "event_type": "modified",
+        "file_path": "sample_001.txt",
+        "is_canary": false,
+        "reason": "Normal single-file activity.",
+        "severity": "NORMAL",
+        "timestamp": "16:07:30.264"
+      }
+    ],
+    "resources": {
+      "daemon_process": {
+        "pid": 117720,
+        "rss_mb": 40.59,
+        "threads": 6,
+        "vms_mb": 473.62
+      },
+      "storage": {
+        "disk_free_gb": 75.64,
+        "filesystem_type": "9p"
+      },
+      "sync_safety": "Non-nested per-subsystem mutexes + bounded producer-consumer queue (maxsize=5000) — avoids circular wait deadlock",
+      "system_cpu": {
+        "cpu_count": 20,
+        "cpu_percent": 4.8,
+        "load_avg_1m": 1.53
+      },
+      "system_memory": {
+        "available_mb": 9991.8,
+        "percent_used": 15.4,
+        "swap_percent": 0,
+        "total_mb": 11812.7,
+        "used_mb": 1820.8
+      }
+    },
+    "system_banner": "Monitoring (Normal activity)",
+    "thresholds": {
+      "burst_file_threshold": 8,
+      "burst_window_seconds": 3,
+      "high_entropy_threshold": 7.2
+    }
+  },
+  "ok": true
+}

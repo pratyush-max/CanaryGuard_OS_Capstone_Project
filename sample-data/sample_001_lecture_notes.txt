@@ -1,0 +1,6 @@
+University Operating Systems Lecture Notes - Sample Document
+===========================================================
+Topic: Virtual Memory (RSS vs VMS), Linux inotify, and POSIX Signals.
+Every active Linux process exposes its kernel state via /proc/<pid>/status.
+SIGSTOP suspends scheduling in kernel space while preserving memory pages.
+Status: Reproducible Sample Input Fixture

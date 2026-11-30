@@ -1,0 +1,5 @@
+student_id,module_code,lab_score,attendance_pct,grade_band
+STU1001,CS301,88,95,PASS
+STU1002,CS301,92,98,PASS
+STU1003,CS301,79,90,PASS
+STU1004,CS301,85,92,PASS

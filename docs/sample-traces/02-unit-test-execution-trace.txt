@@ -1,0 +1,45 @@
+test_api_status_includes_os_memory_rss_vms_and_rejects_unconfirmed_kill (test_api_and_resources.TestApiEdgeCasesAndResourceMonitoring.test_api_status_includes_os_memory_rss_vms_and_rejects_unconfirmed_kill)
+Verify /api/status returns valid system/daemon RSS & VMS and /api/process/kill enforces confirmation. ... ok
+test_corrupted_backup_snapshot_fails_sha256_verification (test_api_and_resources.TestApiEdgeCasesAndResourceMonitoring.test_corrupted_backup_snapshot_fails_sha256_verification)
+Tampering with a snapshot file must be detected by post-restore SHA-256 verification. ... ok
+test_duplicate_modify_events_debounced_within_window (test_api_and_resources.TestApiEdgeCasesAndResourceMonitoring.test_duplicate_modify_events_debounced_within_window)
+Duplicate modified events for the same path within <50ms should be coalesced. ... ok
+test_invalid_api_inputs_return_400 (test_api_and_resources.TestApiEdgeCasesAndResourceMonitoring.test_invalid_api_inputs_return_400)
+Invalid parameter types on /api/initialize and /api/simulate/attack must return HTTP 400. ... ok
+test_missing_backup_returns_recovery_failed_400 (test_api_and_resources.TestApiEdgeCasesAndResourceMonitoring.test_missing_backup_returns_recovery_failed_400)
+Restoring when no snapshot exists must cleanly return HTTP 400 with Recovery failed. ... ok
+test_initialize_100_files_backup_and_verified_restore (test_backup.TestBackupAndRecovery.test_initialize_100_files_backup_and_verified_restore)
+Create 100 files, back them up, corrupt/delete several, restore, and verify 100% SHA-256 match. ... ok
+test_restore_blocks_external_target_and_path_traversal (test_backup.TestBackupAndRecovery.test_restore_blocks_external_target_and_path_traversal)
+Restore must reject overwriting any folder outside the dedicated sandbox. ... ok
+test_canary_modification_triggers_immediate_alert (test_detection.TestDetectionContainmentAndDatabase.test_canary_modification_triggers_immediate_alert)
+Touching a single registered canary decoy file must trigger an immediate CRITICAL alert. ... ok
+test_end_to_end_inotify_producer_consumer_pipeline (test_detection.TestDetectionContainmentAndDatabase.test_end_to_end_inotify_producer_consumer_pipeline)
+Verify live Watchdog (inotify) -> Queue -> EventProcessor pipeline catches canary edit. ... ok
+test_high_entropy_alone_does_not_trigger_critical_alert (test_detection.TestDetectionContainmentAndDatabase.test_high_entropy_alone_does_not_trigger_critical_alert)
+Saving a single high-entropy file (like a .zip) must NOT trigger an attack alert. ... ok
+test_normal_activity_does_not_trigger_alert (test_detection.TestDetectionContainmentAndDatabase.test_normal_activity_does_not_trigger_alert)
+Editing 1 or 2 normal sample files must NOT trigger a suspicious alert. ... ok
+test_safe_process_pause_resume_and_confirmed_kill (test_detection.TestDetectionContainmentAndDatabase.test_safe_process_pause_resume_and_confirmed_kill)
+Launch mock simulator, pause with SIGSTOP, verify stopped state, resume with SIGCONT, and kill. ... ok
+test_sqlite_incident_insertion_and_retrieval (test_detection.TestDetectionContainmentAndDatabase.test_sqlite_incident_insertion_and_retrieval)
+Verify parameterized SQLite incident logging handles special characters and updates cleanly. ... ok
+test_suspicious_burst_triggers_alert (test_detection.TestDetectionContainmentAndDatabase.test_suspicious_burst_triggers_alert)
+Modifying >=8 distinct files within 2 seconds must trigger a CRITICAL burst alert. ... ok
+test_empty_and_missing_files (test_entropy.TestEntropyAnalyzer.test_empty_and_missing_files)
+Empty files return 0.0 ('empty'); non-existent files return None ('missing'). ... ok
+test_large_file_sampling_limit (test_entropy.TestEntropyAnalyzer.test_large_file_sampling_limit)
+Files larger than `max_sample_bytes` should be sampled up to the byte limit. ... ok
+test_normal_text_vs_high_entropy_file (test_entropy.TestEntropyAnalyzer.test_normal_text_vs_high_entropy_file)
+Plain English text has moderate entropy (<5.5); pseudo-random data exceeds 7.2. ... ok
+test_two_equally_likely_bytes_one_bit (test_entropy.TestEntropyAnalyzer.test_two_equally_likely_bytes_one_bit)
+50/50 split of two byte values must yield exactly 1.0 bits/byte. ... ok
+test_uniform_256_byte_distribution_eight_bits (test_entropy.TestEntropyAnalyzer.test_uniform_256_byte_distribution_eight_bits)
+Equal distribution across all 256 byte values must yield 8.0 bits/byte. ... ok
+test_uniform_bytes_zero_entropy (test_entropy.TestEntropyAnalyzer.test_uniform_bytes_zero_entropy)
+All identical bytes must produce exactly 0.0 bits/byte entropy. ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.652s
+
+OK

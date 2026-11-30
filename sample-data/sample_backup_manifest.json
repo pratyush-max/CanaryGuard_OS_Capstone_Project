@@ -1,0 +1,26 @@
+{
+  "schema": "canaryguard-manifest-v1",
+  "total_files": 4,
+  "files": [
+    {
+      "rel_path": "00_CANARY_admin_credentials_decoy.txt",
+      "sha256": "324a38b4146cc186b942e8c587cd877788980a607feb554d1e7db97d3bb4faae",
+      "size_bytes": 370
+    },
+    {
+      "rel_path": "sample_001_lecture_notes.txt",
+      "sha256": "b2861daf40cb2e7adf35c109c5f100d44ed679a91a8ee9e44a752911caf0e611",
+      "size_bytes": 384
+    },
+    {
+      "rel_path": "sample_002_lab_scores.csv",
+      "sha256": "2fb07ba3d032135a86b19073f6b8f3941a6454563fca41079eac3af18f6d7df7",
+      "size_bytes": 159
+    },
+    {
+      "rel_path": "sample_003_service_profile.json",
+      "sha256": "5b16c5e3fb4c7b7a6e31969b6d1dd8c243ce04e52f585cd239d421e48cb721d7",
+      "size_bytes": 228
+    }
+  ]
+}

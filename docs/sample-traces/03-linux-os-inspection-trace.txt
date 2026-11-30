@@ -1,0 +1,43 @@
+=== 1. KERNEL & SYSTEM ENVIRONMENT ===
+Linux LENOVO-LOQ05 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+=== 2. LINUX /proc/meminfo & /proc/loadavg ===
+MemTotal:       12096168 kB
+MemFree:         9955392 kB
+MemAvailable:   10228376 kB
+SwapTotal:       3145728 kB
+SwapFree:        3145728 kB
+Load Average (/proc/loadavg): 1.53 0.60 0.57 1/749 118399
+
+=== 3. FILESYSTEM MOUNT INSPECTION (/proc/mounts) ===
+Filesystem     Type  Size  Used Avail Use% Mounted on
+E:\            9p    147G   71G   76G  49% /mnt/e
+
+=== 4. ACTIVE CANARYGUARD PROCESSES (/proc/<pid>/status & fd count) ===
+--- PID 117720 ---
+Cmdline : ./.venv/bin/python ./app.py 
+Name:	python
+State:	S (sleeping)
+Pid:	117720
+PPid:	117716
+VmSize:	  484992 kB
+VmRSS:	   41572 kB
+Threads:	6
+Open FDs: 13
+--- PID 118338 ---
+Cmdline : ./.venv/bin/python ./simulator/mock_attack.py --target-dir ./data/protected --max-files 60 --delay 0.04 
+Name:	python
+State:	T (stopped)
+Pid:	118338
+PPid:	117720
+VmSize:	   18784 kB
+VmRSS:	   13540 kB
+Threads:	1
+Open FDs: 3
+
+=== 5. SAMPLE DATA SHA-256 INTEGRITY CHECK ===
+b2861daf40cb2e7adf35c109c5f100d44ed679a91a8ee9e44a752911caf0e611  sample_001_lecture_notes.txt
+2fb07ba3d032135a86b19073f6b8f3941a6454563fca41079eac3af18f6d7df7  sample_002_lab_scores.csv
+5b16c5e3fb4c7b7a6e31969b6d1dd8c243ce04e52f585cd239d421e48cb721d7  sample_003_service_profile.json
+b513b976788fc4997145074a9eed15f1b67d5e39caa5568da3018ba80a0d2a66  sample_backup_manifest.json
+324a38b4146cc186b942e8c587cd877788980a607feb554d1e7db97d3bb4faae  00_CANARY_admin_credentials_decoy.txt

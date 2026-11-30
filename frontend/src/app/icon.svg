@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="CanaryGuard Icon">
+  <rect width="128" height="128" rx="22" fill="#050A0F" stroke="#00E5FF" stroke-opacity="0.3" stroke-width="2" />
+  <polygon
+    points="64,12 112,34 112,84 64,118 16,84 16,34"
+    fill="#00FF9D"
+    fill-opacity="0.1"
+    stroke="#00FF9D"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+  <polygon
+    points="38,78 58,38 92,50 74,72 64,102"
+    fill="#FFD000"
+    fill-opacity="0.26"
+    stroke="#FFD000"
+    stroke-width="2.6"
+    stroke-linejoin="round"
+  />
+  <polygon points="92,50 104,54 89,61" fill="#FFD000" />
+  <circle cx="78" cy="52" r="3.2" fill="#00E5FF" />
+</svg>

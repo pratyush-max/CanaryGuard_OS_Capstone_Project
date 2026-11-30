@@ -1,0 +1,8 @@
+{
+  "config_id": "service_profile_sample",
+  "environment": "university_capstone_sandbox",
+  "bind_host": "127.0.0.1",
+  "worker_threads": 2,
+  "logging_enabled": true,
+  "allowed_extensions": [".txt", ".csv", ".md", ".json"]
+}
